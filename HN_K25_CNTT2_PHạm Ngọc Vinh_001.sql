@@ -105,5 +105,21 @@ ORDER BY price DESC;
 
 -- 4. Lấy ra 3 cuốn sách mới nhất (dựa trên published_year)
 SELECT * FROM Books
-ORDER BY published_year DESC
+	ORDER BY published_year DESC
 LIMIT 3;
+
+-- 5. Thông tin mượn sách (Loans) diễn ra trong tháng 11/2025
+SELECT * FROM Loans
+WHERE loan_date BETWEEN '2025-11-01' AND '2025-11-30';
+
+-- 6. Sách có title bắt đầu bằng 'L' hoặc kết thúc bằng 'n'
+SELECT * FROM Books
+WHERE title LIKE 'L%' OR title LIKE '%n';
+
+-- 7. Đơn mượn có ngày mượn từ '2025-11-01' đến '2025-12-15'
+SELECT * FROM Loans
+WHERE loan_date BETWEEN '2025-11-01' AND '2025-12-15';
+
+-- 8. Độc giả: member_id, full_name, phone, sắp xếp theo tên (A-Z)
+SELECT member_id, full_name, phone FROM Readers
+ORDER BY full_name ASC;
